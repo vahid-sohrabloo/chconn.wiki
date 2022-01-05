@@ -186,6 +186,14 @@ Please attention for Low Cardinality and Array Columns you should only pass LC o
 
 if you want to see more about writing data you can see [columns unit tests](https://github.com/vahid-sohrabloo/chconn/tree/master/column)
 
+### FixedString
+You can use `Raw` column with size of FixedString to write data
+
+### Uint128, Uint256, Int128, Int256, Decimal128, Decimal256
+In Golang, this kind of data is not supported natively, and `chconn` doesn't try to write a library to deal with it.
+Columns of this type are actually aliases of `Raw` with their sizes in `chconn`.
+It is possible to use any library that supports this data type.
+
 # Select
 If you want to run a select query you can use this `Select`, `SelectWithSetting`, or `SelectCallback`.
 
