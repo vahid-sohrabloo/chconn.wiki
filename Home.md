@@ -75,12 +75,12 @@ func main() {
 ```
 
 # Write
-You can write data to ClickHouse using `Insert`, which returns `conn.InsertStmt`
+You can write data to ClickHouse using `Insert`
 ClickHouse recommends inserting data in packets of at least 1000 rows, or no more than a single request per second.
 Therefore, with prepared columns, you can do this easily.
 You can see all columns here
-[https://pkg.go.dev/github.com/vahid-sohrabloo/chconn@v1.0.1/column](https://pkg.go.dev/github.com/vahid-sohrabloo/chconn@v1.0.1/column)
-every columns has some methods to read and write data.
+[https://pkg.go.dev/github.com/vahid-sohrabloo/chconn/column](https://pkg.go.dev/github.com/vahid-sohrabloo/chconn/column)
+every column has some methods to read and write data.
 For example
 ```go
 package main
@@ -133,12 +133,7 @@ func main() {
 
 		ctxInsert, cancelInsert := context.WithTimeout(context.Background(), time.Second*30)
 		// insert data
-		insertStmt, err := db.Insert(ctxInsert, "INSERT INTO example_table (uint64,uint64_nullable) VALUES")
-		if err != nil {
-			cancelInsert()
-			panic(err)
-		}
-		err = insertStmt.Commit(ctxInsert, uint64Col, nullUint64)
+		err = db.Insert(ctxInsert, "INSERT INTO example_table (uint64,uint64_nullable) VALUES", uint64Col, nullUint64)
 		if err != nil {
 			cancelInsert()
 			panic(err)
@@ -149,7 +144,7 @@ func main() {
 ```
 As you can see, you use a couple of functions to append data
 ### Simple and Not Nullable data
-You Can use `Append` function to add  data. or if you want to add an empty data is it better to call `AppendEmpty`
+You Can use the `Append` function to add  data. or if you want to add empty data is it better to call `AppendEmpty`
 ### Nullable data
 It is possible to use `AppendP` with a pointer, but it will have a slight performance impact.
 Therefore, you can use *AppendIsNil* to determine whether this value is null or not, and `Append` and `AppendEmpty` to append the main data.
@@ -182,12 +177,12 @@ col.AppendDict([]byte("example"))
 stmt.Commit(context.Background(),colLC)
 ```
 
-Please attention for Low Cardinality and Array Columns you should only pass LC or Array Column not main Data
+Please attention to Low Cardinality and Array Columns, you should only pass LC or Array Column, not main Data
 
 if you want to see more about writing data you can see [columns unit tests](https://github.com/vahid-sohrabloo/chconn/tree/master/column)
 
 ### FixedString
-You can use `Raw` column with size of FixedString to write data
+You can use the `Raw` column with the size of FixedString to write data
 
 ### Uint128, Uint256, Int128, Int256, Decimal128, Decimal256
 In Golang, this kind of data is not supported natively, and `chconn` doesn't try to write a library to deal with it.
