@@ -207,7 +207,11 @@ Then You can use `Append` and `AppendSlice`  to append slices of your data types
 
 Also If you know about the size of your insert data You can use `SetWriteBufferSize` to set the buffer size.
 
-## `UUID`,  `Decimal`, `IPv4` , `IPv6`, `UInt128`, `Int128`, `UInt256`, `Int256` 
+## Bool
+ClickHouse  natively don't support  `Bool` data type and use UInt8 for it.
+But as I mentioned before, chconn doesn't care about the Golang data type. It just checks the **size** of the Golang type with the ClickHouse data type. and the size of bool and uint8 is the same. so you can use `column.New[bool]()` for `UInt8` ClickHouse data type.
+
+## `UUID`,  `Decimal`, `IPv4`  , `IPv6`, `UInt128`, `Int128`, `UInt256`, `Int256` 
 For these data types that are not supported in Golang or have different behavior (UUID and IPv4 have different behavior),
 You can use the `github.com/vahid-sohrabloo/chconn/v2/column/types` package.
 for example you can use `column.New[types.UUID]()` for UUID ClickHouse data type. (or any other 16-byte data type)
