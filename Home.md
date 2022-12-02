@@ -2,7 +2,7 @@ The goal of this library is to provide a better connection and high performance 
 
 ## Connect to database
 A single connection or a pool connection can be used to connect to a database. Pool connections are recommended in most cases, however
-to use `chpool` you  have to use `https://github.com/vahid-sohrabloo/chconn/v2/chpool` and use `Connect` with the database URL
+to use `chpool` you  have to use `https://github.com/vahid-sohrabloo/chconn/v2/chpool` and use `New` with the database URL
 ```go
 package main
 
@@ -14,7 +14,7 @@ import (
 )
 
 func main() {
-	db, err := chpool.Connect(context.Background(), "password=something")
+	db, err := chpool.New("password=something")
 	if err != nil {
 		log.Fatal(err)
 	}
